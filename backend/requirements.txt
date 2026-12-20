@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+email-validator
+python-multipart
+pymongo
+pyjwt
+argon2-cffi
+slowapi
+pytest
+httpx
+mongomock
+svix==2.11.2

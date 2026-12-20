@@ -1,0 +1,10 @@
+import { api } from "@/lib/api";
+export const EVENTS = ["application_received", "shortlisted", "interview", "selected", "rejected", "interview_scheduled", "interview_rescheduled", "interview_cancelled", "hiring_selected", "hiring_rejected"] as const;
+export type EventType = typeof EVENTS[number];
+export const eventLabel = (event: string) => event.replaceAll("_", " ");
+export type Rule = { event: EventType; template_id: string };
+export type WorkflowInput = { name: string; job_id: string; rules: Rule[] };
+export type Workflow = WorkflowInput & { id: string; status: "draft" | "active" | "paused"; created_at: string; updated_at: string };
+export const listWorkflows = () => api<{items: Workflow[]; total: number}>("/api/workflows");
+export const createWorkflow = (body: WorkflowInput) => api<Workflow>("/api/workflows", {method: "POST", body});
+export const changeWorkflowStatus = (id: string, action: "activate" | "pause") => api<Workflow>(`/api/workflows/${encodeURIComponent(id)}/${action}`, {method: "POST"});

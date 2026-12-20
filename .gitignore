@@ -1,0 +1,79 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+.vercel/
+
+# Development backups and exports
+/backups/
+/patch_backups/
+/stage_*
+*.bak
+
+# Local data and generated files
+uploads/
+recordings/
+transcripts/
+*.wav
+*.mp3
+*.webm
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.zip
+*.pt
+*.safetensors
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Internal development files
+backups/
+patch_backups/
+regression_logs/
+regression_reports/
+stage*
+*.bak.*
+patch_*.py
+patch_*.ps1
+fix_*.py
+/backend/cleanup_*.py
+/backend/audit_test_*.py
+/backend/run_*.py
+/backend/upgrade_*.py
+/backend/verify_*.py
+/backend/seed_*.py
+/backend/prepare_live_*.py
+/backend/test_*.py
+/frontend/AGENTS.md
+
+# Internal runtime regression suites
+/backend/tests/*_runtime.py
